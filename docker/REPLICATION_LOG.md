@@ -108,7 +108,8 @@ to 18.1 m (all floors).
 ## How to reproduce
 
 ```
-cd /data/ecervera/OSRR/ICRA/2022/repos/HongbiaoZ__autonomous_exploration_development_environment
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/HongbiaoZ__autonomous_exploration_development_environment.git
+cd HongbiaoZ__autonomous_exploration_development_environment
 docker build --network=host --progress=plain -t osrr/hongbiaoz__autonomous_exploration_development_environment:demo .
 docker run --rm --name osrr_aede -e ROS_DOMAIN_ID=246 osrr/hongbiaoz__autonomous_exploration_development_environment:demo                 # TARE, garage (~40 min)
 docker run --rm --name osrr_aede -e ROS_DOMAIN_ID=246 -e WORLD=indoor osrr/hongbiaoz__autonomous_exploration_development_environment:demo  # TARE, indoor (~13 min)
