@@ -10,17 +10,17 @@ ros: ROS 1 Noetic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/run_demo.sh, docker/system_headless.launch, docker/metrics.py, docker/camera_dummy.sdf
 base_image: osrf/ros:noetic-desktop-full
-gpu_required: no
+gpu_required: "no"
 data: downloaded environment models (Google Drive zip, 457 MB; garage + indoor kept, ~115 MB)
 demo: headless gzserver + vehicle simulator, terrain analysis, local planner, visualizationTools; TARE planner (companion repo, pinned) explores garage (or indoor) until it reports completion; MODE=waypoint runs waypoint_example on garage; prints explored volume / traveling distance over time
 run_command: docker build --network=host --progress=plain -t osrr/hongbiaoz__autonomous_exploration_development_environment:demo . && docker run --rm --name osrr_aede -e ROS_DOMAIN_ID=246 osrr/hongbiaoz__autonomous_exploration_development_environment:demo
 result: success
-result_detail: TARE explored garage to completion: 4314 m, 2294 s sim, 41 972 m3 explored volume (paper Fig. 7: 1839 m in 1907 s, different start and speed); indoor completed in 681 s / 1233 m / 5282 m3; waypoint following on garage reached 9/9 waypoints in 189 s / 364 m
+result_detail: "TARE explored garage to completion: 4314 m, 2294 s sim, 41 972 m3 explored volume (paper Fig. 7: 1839 m in 1907 s, different start and speed); indoor completed in 681 s / 1233 m / 5282 m3; waypoint following on garage reached 9/9 waypoints in 189 s / 364 m"
 fixes: Google Drive download via confirm=t (upstream script scrapes a file name that no longer parses); headless launch copy without joystick, RViz, realTimePlot and camera sensor (sensorless placeholder model named camera stops vehicleSimulator error spam); TARE /runtime is in seconds, metrics scaled to ms
 image_size: 4.9 GB
 build_minutes: 4
 work_minutes: 85
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
